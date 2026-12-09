@@ -2,11 +2,10 @@ name = "net-lite-saas"
 main = "src/index.ts"
 compatibility_date = "2026-12-09"
 
-# Create a D1 database and replace the placeholder before deploying.
 [[d1_databases]]
 binding = "DB"
-database_name = "net-lite-saas"
-database_id = "REPLACE_WITH_D1_DATABASE_ID"
+database_name = "net-lite-db"
+database_id = "39816a58-42c9-425c-b1ed-3b2ab3bef846"
 migrations_dir = "migrations"
 
 [assets]
