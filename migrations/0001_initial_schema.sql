@@ -31,6 +31,7 @@ CREATE TABLE customers (
   status TEXT NOT NULL DEFAULT 'active' CHECK (status IN ('active','inactive','suspended')),
   created_at TEXT NOT NULL DEFAULT (datetime('now')),
   UNIQUE (tenant_id, customer_code),
+  UNIQUE (tenant_id, id),
   FOREIGN KEY (tenant_id) REFERENCES tenants(id)
 );
 
@@ -43,6 +44,7 @@ CREATE TABLE plans (
   billing_period TEXT NOT NULL DEFAULT 'monthly' CHECK (billing_period IN ('monthly','quarterly','yearly')),
   is_active INTEGER NOT NULL DEFAULT 1 CHECK (is_active IN (0,1)),
   created_at TEXT NOT NULL DEFAULT (datetime('now')),
+  UNIQUE (tenant_id, id),
   FOREIGN KEY (tenant_id) REFERENCES tenants(id)
 );
 
@@ -57,7 +59,8 @@ CREATE TABLE subscriptions (
   created_at TEXT NOT NULL DEFAULT (datetime('now')),
   FOREIGN KEY (tenant_id) REFERENCES tenants(id),
   FOREIGN KEY (tenant_id, customer_id) REFERENCES customers(tenant_id, id),
-  FOREIGN KEY (tenant_id, plan_id) REFERENCES plans(tenant_id, id)
+  FOREIGN KEY (tenant_id, plan_id) REFERENCES plans(tenant_id, id),
+  UNIQUE (tenant_id, id)
 );
 
 CREATE TABLE invoices (
@@ -74,7 +77,8 @@ CREATE TABLE invoices (
   UNIQUE (tenant_id, invoice_number),
   FOREIGN KEY (tenant_id) REFERENCES tenants(id),
   FOREIGN KEY (tenant_id, customer_id) REFERENCES customers(tenant_id, id),
-  FOREIGN KEY (tenant_id, subscription_id) REFERENCES subscriptions(tenant_id, id)
+  FOREIGN KEY (tenant_id, subscription_id) REFERENCES subscriptions(tenant_id, id),
+  UNIQUE (tenant_id, id)
 );
 
 CREATE TABLE payments (
